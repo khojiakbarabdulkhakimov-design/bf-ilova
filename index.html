@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BF Talabalar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body style="margin:0;font:16px system-ui,sans-serif;color:#0e1b3d"><p style="text-align:center;padding-top:40vh">Yuklanmoqda...</p>
+<script>
+// Kichik ochuvchi: ilova sahifasi va ma'lumot botdan olinadi. Bu yerda talaba ma'lumoti ham, kalit ham yo'q.
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbw8EFNb8bhgLiJ78gcDCOw_GwBqRBWVu446Wc57s8Eg1XtWm9V7a8Nvk-9EZoE_C_Gg/exec?ilova=1';
+  var imzo = new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || '', eski = null;
+  function sora(fn, a) { return fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, d: imzo, a: a }) }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); }
+  function och(h) { document.open(); document.write(h); document.close(); }
+  function xato(m) { document.querySelector('p').textContent = m; }
+  if (!imzo) return xato('Ilovani Telegram botdagi tugma orqali oching.');
+  try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch (e) {}
+  window.TAYYOR = sora('ilovaMalumot', [typeof DecompressionStream !== 'undefined', false, '']);
+  try { eski = localStorage.getItem('bf-sahifa'); } catch (e) {}
+  var yangi = sora('ilovaSahifa', []).then(function (h) {
+    if (h.slice(0, 9).toUpperCase() !== '<!DOCTYPE') return '';
+    try { localStorage.setItem('bf-sahifa', h); } catch (e) {}
+    return h;
+  });
+  if (eski) setTimeout(function () { och(eski); }, 0);
+  else yangi.then(function (h) { h ? och(h) : xato("Ochib bo'lmadi. Internetni tekshirib, qayta oching."); });
+})();
+</script>
+</body>
+</html>
